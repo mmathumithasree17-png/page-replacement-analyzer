@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page Replacement Analyzer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <span class="logo-tag">OS LAB</span>
+        <h1>PAGE REPLACEMENT<br/><em>ALGORITHM ANALYZER</em></h1>
+      </div>
+      <div class="header-meta">
+        <span class="meta-pill">FIFO</span>
+        <span class="meta-pill">LRU</span>
+        <span class="meta-pill">OPTIMAL</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- INPUT PANEL -->
+    <section class="panel input-panel">
+      <div class="panel-label">// INPUT CONFIGURATION</div>
+      <div class="input-grid">
+        <div class="input-group">
+          <label for="numFrames">FRAMES</label>
+          <input type="number" id="numFrames" value="3" min="1" max="10" />
+        </div>
+        <div class="input-group">
+          <label for="refLength">REF LENGTH</label>
+          <input type="number" id="refLength" value="12" min="1" max="30" />
+        </div>
+        <div class="input-group full-width">
+          <label for="refString">REFERENCE STRING</label>
+          <div class="ref-row">
+            <input type="text" id="refString" value="7 0 1 2 0 3 0 4 2 3 0 3" placeholder="e.g. 7 0 1 2 0 3"/>
+            <button class="btn-random" onclick="generateRandom()" title="Generate Random">⚄ RANDOM</button>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-run" onclick="runSimulation()">▶ RUN SIMULATION</button>
+        <button class="btn-reset" onclick="resetAll()">↺ RESET</button>
+      </div>
+      <div id="errorMsg" class="error-msg hidden"></div>
+    </section>
+
+    <!-- RESULTS AREA -->
+    <div id="results" class="results-area hidden">
+
+      <!-- SUMMARY TABLE -->
+      <section class="panel summary-panel">
+        <div class="panel-label">// COMPARISON SUMMARY</div>
+        <div class="summary-table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>ALGORITHM</th>
+                <th>PAGE FAULTS</th>
+                <th>PAGE HITS</th>
+                <th>HIT RATIO</th>
+                <th>FAULT RATIO</th>
+                <th>RANK</th>
+              </tr>
+            </thead>
+            <tbody id="summaryBody"></tbody>
+          </table>
+        </div>
+        <div id="bestAlgo" class="best-algo-badge"></div>
+      </section>
+
+      <!-- BAR CHART -->
+      <section class="panel chart-panel">
+        <div class="panel-label">// VISUAL COMPARISON</div>
+        <div class="chart-container" id="chartContainer"></div>
+      </section>
+
+      <!-- STEP-BY-STEP TABS -->
+      <section class="panel steps-panel">
+        <div class="panel-label">// STEP-BY-STEP SIMULATION</div>
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('fifo', this)">FIFO</button>
+          <button class="tab-btn" onclick="switchTab('lru', this)">LRU</button>
+          <button class="tab-btn" onclick="switchTab('optimal', this)">OPTIMAL</button>
+        </div>
+        <div id="stepsContent"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <span class="share-tech">PAGE REPLACEMENT ALGORITHM ANALYZER &mdash; OS MEMORY MANAGEMENT SIMULATOR</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
